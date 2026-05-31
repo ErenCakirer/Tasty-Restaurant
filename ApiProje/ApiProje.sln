@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApiWeb", "ApiWeb\ApiWeb.csproj", "{8CC37077-3CB5-4D01-90BF-3D491C6E0879}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApiUI", "ApiUI\ApiUI.csproj", "{5152CE49-3E7B-4BE2-9A04-6B516A5E262C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8CC37077-3CB5-4D01-90BF-3D491C6E0879}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8CC37077-3CB5-4D01-90BF-3D491C6E0879}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8CC37077-3CB5-4D01-90BF-3D491C6E0879}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8CC37077-3CB5-4D01-90BF-3D491C6E0879}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5152CE49-3E7B-4BE2-9A04-6B516A5E262C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5152CE49-3E7B-4BE2-9A04-6B516A5E262C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5152CE49-3E7B-4BE2-9A04-6B516A5E262C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5152CE49-3E7B-4BE2-9A04-6B516A5E262C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {F2823277-F0D2-4052-B302-09F57195F836}
+	EndGlobalSection
+EndGlobal

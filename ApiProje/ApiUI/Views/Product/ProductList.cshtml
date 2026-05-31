@@ -1,0 +1,93 @@
+﻿@model List<ResultProductDto>
+@{
+    ViewData["Title"] = "Ürün Listesi";
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+
+<style>
+    
+    .custom-table {
+        background: #fff;
+        border-radius: 8px;
+    }
+
+        .custom-table thead th {
+            background-color: #f8f9fa;
+            border: none;
+            color: #6c757d;
+            font-weight: 600;
+            padding: 15px;
+        }
+
+        .custom-table tbody td, .custom-table tbody th {
+            border-top: 1px solid #eee;
+            padding: 20px 15px;
+            vertical-align: middle;
+        }
+
+    .btn-sil {
+        background-color: #ff6b52;
+        color: white;
+        border-radius: 4px;
+        padding: 8px 20px;
+        border: none;
+    }
+
+    .btn-guncelle {
+        background-color: #52be71;
+        color: white;
+        border-radius: 4px;
+        padding: 8px 20px;
+        border: none;
+    }
+
+    .btn-yeni {
+        background-color: #3498db;
+        color: white;
+        border-radius: 4px;
+        padding: 10px 20px;
+        border: none;
+        text-decoration: none;
+        display: inline-block;
+    }
+</style>
+
+<div class="container-fluid mt-4">
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-0">
+            <table class="table custom-table mb-0">
+                <thead>
+                    <tr>
+                        <th style="width: 50px">#</th>
+                        <th>Ürün Adı</th>
+                        <th>Ürün Fiyatı</th>
+                        <th>Kategorisi</th>
+                        <th class="text-center">Sil</th>
+                        <th class="text-center">Güncelle</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <th scope="row">@item.ProductID</th>
+                            <td>@item.ProductName</td>
+                            <td>@item.Price</td>
+                            <td>@item.CategoryName</td>
+                            <td class="text-center">
+                                <a href="/Product/DeleteProduct/@item.ProductID" class="btn btn-sil">Sil</a>
+                            </td>
+                            <td class="text-center">
+                                <a href="/Product/UpdateProduct/@item.ProductID" class="btn btn-guncelle">Güncelle</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a href="/Product/CreateProduct/" class="btn-yeni">Yeni Ürün Girişi</a>
+    </div>
+</div>

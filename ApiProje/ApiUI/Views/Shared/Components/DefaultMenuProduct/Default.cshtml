@@ -1,0 +1,42 @@
+﻿@model List<ApiUI.Dtos.ProductsDto.ResultProductDto>
+
+<div class="tab-content" data-aos="fade-up" data-aos-delay="200">
+    <div class="tab-pane fade active show">
+        <div class="tab-header text-center">
+            <p>Menü</p>
+            <h3>Tüm Lezzetlerimiz</h3>
+        </div>
+
+        <div class="row gy-5" id="menu-container">
+            @foreach (var item in Model)
+            {
+                <div class="col-lg-4 menu-item product-item" data-category="@item.CategoryID">
+                    <a href="@item.ImageUrl" class="glightbox">
+                        <img src="@item.ImageUrl" class="menu-img img-fluid" alt="" style="height:250px;width:100%; object-fit:cover;">
+                    </a>
+                    <h4>@item.ProductName</h4>
+                    <p class="ingredients">@item.ProductDescription</p>
+                    <p class="price">@item.Price ₺</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('.filter-btn').on('click', function () {
+            $('.filter-btn').removeClass('active');
+            $(this).addClass('active');
+
+            var selectedCategory = $(this).data('category-id');
+
+            if (selectedCategory === "all") {
+                $('.product-item').fadeIn(400);
+            } else {
+                $('.product-item').hide();
+                $('.product-item[data-category="' + selectedCategory + '"]').fadeIn(400);
+            }
+        });
+    });
+</script>

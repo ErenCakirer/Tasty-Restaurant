@@ -1,0 +1,54 @@
+﻿@model CreateProductDto
+@{
+    ViewData["Title"] = "Ürün Ekleme";
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-white">
+                        <h4>Yeni Ürün Ekleme Sayfası</h4>
+                    </div>
+                    <div class="card-body">
+                        <form method="post">
+                            <div class="form-group mb-3">
+                                <label class="font-weight-bold">Ürün Adı</label>
+                                <input type="text" asp-for="ProductName" class="form-control" placeholder="Makarna, Mercimek Çorbası vb." />
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label class="font-weight-bold">Ürün Fiyatı</label>
+                                <input type="text" asp-for="Price" class="form-control" placeholder="0,00" />
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label class="font-weight-bold">Kategorisi</label>
+                                <select asp-for="CategoryID" class="form-control" asp-items="@ViewBag.v2">
+                                    <option value="">--Kategori Seç--</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label class="font-weight-bold">Görsel URL</label>
+                                <input type="text" asp-for="ImageUrl" class="form-control" />
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label class="font-weight-bold">Ürün Detayları</label>
+                                <textarea class="form-control" asp-for="ProductDescription" rows="4"></textarea>
+                            </div>
+
+                            <div class="mt-4">
+                                <button type="submit" class="btn btn-primary px-4">Ürünü Kaydet</button>
+                                <a href="/Product/ProductList" class="btn btn-secondary px-4">Vazgeç</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

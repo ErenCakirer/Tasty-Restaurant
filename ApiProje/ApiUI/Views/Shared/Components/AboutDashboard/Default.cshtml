@@ -1,0 +1,40 @@
+﻿@model List<ResultAboutDto>
+
+<section id="about" class="about section">
+    <div class="container section-title" data-aos="fade-up">
+        <h2>Hakkımızda</h2>
+        <span class="description-title">Daha Fazlası</span>
+    </div>
+
+    <div class="container">
+        <div class="row gy-4">
+
+            @foreach (var item in Model)
+            {
+                <div class="col-lg-7" data-aos="fade-up" data-aos-delay="100">
+                    <img src="@item.ImageUrl" class="img-fluid mb-4" alt="Restoranımız">
+
+                    <div class="book-a-table">
+                        <h3>Rezervasyon Yapın</h3>
+                        <p class="font-weight-bold text-danger">@item.ReservationNumber</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-5" data-aos="fade-up" data-aos-delay="250">
+                    <div class="content ps-0 ps-lg-5">
+                        <h3 class="mb-3" style="color: #ce1212;">Hikayemiz</h3>
+                        <p class="fst-italic text-secondary">
+                            @item.Description
+                        </p>
+
+                        <div class="position-relative mt-4">
+                            <img src="~/yummy-red-1.0.0/assets/img/about-2.jpg" class="img-fluid rounded" alt="Mutfak Ekibimiz">
+                            <a href="@item.VideoUrl" class="glightbox pulsating-play-btn"></a>
+                        </div>
+                    </div>
+                </div>
+            }
+
+        </div>
+    </div>
+</section>

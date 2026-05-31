@@ -1,0 +1,49 @@
+﻿@{
+    ViewData["Title"] = "AI Tarif Önerileri";
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12 col-md-12 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>🤖 AI Destekli Tarif Önerileri</h4>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted">Elinizdeki malzemeleri aralarına virgül koyarak yazın (Örn: tavuk, krema, mantar):</p>
+
+                        <form method="post">
+                            <div class="form-group">
+                                <label>Bulunan Malzemeleriniz</label>
+                                <input type="text" name="prompt" class="form-control" placeholder="tavuk, mantar, sarımsak..." required />
+                            </div>
+                            <br />
+                            <button type="submit" class="btn btn-primary">✨ Efsane Bir Tarif Üret</button>
+                        </form>
+                    </div>
+                </div>
+
+                @if (ViewBag.Recipe != null)
+                {
+                    <div class="card mt-4 border border-success">
+                        <div class="card-header bg-success text-white">
+                            <h4>👨‍🍳 Şefin Yapay Zeka Önerisi</h4>
+                        </div>
+                        <div class="card-body" style="background-color: #f8f9fa;">
+                            @Html.Raw(ViewBag.Recipe)
+                        </div>
+                    </div>
+                }
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger mt-4">
+                        @ViewBag.Error
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

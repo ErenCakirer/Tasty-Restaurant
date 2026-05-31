@@ -1,0 +1,17 @@
+﻿@model List<ApiUI.Dtos.CategoryDtos.ResultCategoryDto>
+
+<ul class="nav nav-tabs d-flex justify-content-center" data-aos="fade-up" data-aos-delay="100" id="menu-filters">
+    <li class="nav-item">
+        <a class="nav-link active filter-btn" data-category-id="all" style="cursor:pointer;">
+            <h4>Tüm Menü</h4>
+        </a>
+    </li>
+    @foreach (var item in Model)
+    {
+        <li class="nav-item">
+            <a class="nav-link filter-btn" data-category-id="@item.CategoryID" style="cursor:pointer;">
+                <h4>@item.CategoryName</h4>
+            </a>
+        </li>
+    }
+</ul>

@@ -1,0 +1,130 @@
+﻿@model RevenueChartViewModel
+
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">Rezervasyon & Müşteri Grafiği (Son 4 Ay)</h4>
+                    <div class="card-header-action">
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-warning dropdown-toggle" data-bs-toggle="dropdown">
+                                Seçenekler
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#"><i class="fas fa-eye"></i> İncele</a></li>
+                                <li><a class="dropdown-item" href="#"><i class="far fa-edit"></i> Düzenle</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-danger" href="#"><i class="far fa-trash-alt"></i> Sıfırla</a></li>
+                            </ul>
+                        </div>
+                        <a href="/Reservation/ReservationList" class="btn btn-primary ms-2">Tümünü Gör</a>
+                    </div>
+                </div>
+
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-lg-9 border-end">
+                            <div class="p-3 bg-light mb-3">
+                                <canvas id="revenueChart" height="100"></canvas>
+                            </div>
+                            <div class="row text-center">
+                                <div class="col-md-4 mb-3">
+                                    <div class="p-3">
+                                        <i class="fas fa-arrow-circle-up text-success"></i>
+                                        <h5 class="mb-1">@Model.WeeklyEarnings.ToString("N0") ₺</h5>
+                                        <p class="text-muted mb-0">Haftalık Tahmini Ciro</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <div class="p-3">
+                                        <i class="fas fa-arrow-circle-up text-primary"></i>
+                                        <h5 class="mb-1">@Model.MonthlyEarnings.ToString("N0") ₺</h5>
+                                        <p class="text-muted mb-0">Aylık Tahmini Ciro</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <div class="p-3">
+                                        <i class="fas fa-arrow-circle-up text-success"></i>
+                                        <h5 class="mb-1">@Model.YearlyEarnings.ToString("N0") ₺</h5>
+                                        <p class="text-muted mb-0">Yıllık Projeksiyon</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3">
+                            <div class="mt-4">
+                                <div class="d-flex justify-content-between mb-3">
+                                    <span>Toplam Müşteri (Kişi)</span>
+                                    <span><strong>@Model.TotalCustomers</strong> <sup class="text-success">Kişi</sup></span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-3">
+                                    <span>Toplam Rezervasyon</span>
+                                    <span><strong>@Model.TotalIncome</strong> <sup class="text-primary">Adet</sup></span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-3">
+                                    <span>Onaylanan Rezervasyon</span>
+                                    <span><strong>@Model.ProjectCompleted</strong> <sup class="text-success">Aktif</sup></span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-3">
+                                    <span>İptal Edilen Rezervasyon</span>
+                                    <span><strong>@Model.TotalExpense</strong> <sup class="text-danger">İptal</sup></span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-3">
+                                    <span>Bekleyen Rezervasyon</span>
+                                    <span><strong>@Model.NewCustomers</strong> <sup class="text-warning">Bekliyor</sup></span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    var ctx = document.getElementById('revenueChart').getContext('2d');
+    var revenueChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: @Html.Raw(Json.Serialize(Model.Labels)),
+            datasets: [
+                {
+                    label: 'Onaylanan Rezervasyonlar',
+                    data: @Html.Raw(Json.Serialize(Model.Income)),
+                    borderColor: '#6c63ff',
+                    backgroundColor: 'rgba(108,99,255,0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: '#6c63ff'
+                },
+                {
+                    label: 'İptal Edilen Rezervasyonlar',
+                    data: @Html.Raw(Json.Serialize(Model.Expense)),
+                    borderColor: '#fc544b',
+                    backgroundColor: 'rgba(252,84,75,0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: '#fc544b'
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: true, position: 'top' }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { stepSize: 5 }
+                }
+            }
+        }
+    });
+</script>

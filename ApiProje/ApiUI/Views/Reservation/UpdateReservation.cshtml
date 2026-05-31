@@ -1,0 +1,50 @@
+﻿@model GetReservationByIdDto
+@{
+    ViewData["Title"] = "UpdateReservation";
+    Layout = "~/Views/Admin/Index.cshtml";
+}
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12 col-md-12 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Rezervasyon Güncelleme Sayfası</h4>
+                    </div>
+                    <div class="card-body">
+                        <form method="post">
+
+                            <input type="hidden" asp-for="ReservationID" />
+
+                            <label>Misafir Adı</label>
+                            <input type="text" asp-for="NameSurname" class="form-control" />
+                            <br />
+                            <label>Misafir Mail</label>
+                            <input type="text" asp-for="Email" class="form-control" />
+                            <br />
+                            <label>Misafir İletişim </label>
+                            <input type="text" asp-for="PhoneNumber" class="form-control" />
+                            <br />
+                            <label>Tarih</label>
+                            <input type="text" asp-for="ReservationDate" class="form-control" />
+                            <br />
+                            <label>Saat</label>
+                            <input type="time" asp-for="ReservationTime" class="form-control" />
+                            <br />
+                            <label>Misafir Sayısı</label>
+                            <input type="text" asp-for="CountofPeople" class="form-control" />
+                            <br />
+                            <label>Misafir Mesaj</label>
+                            <input type="text" asp-for="Message" class="form-control" />
+                            <br />
+                            <label>Durum</label>
+                            <input type="text" asp-for="ReservationStatus" class="form-control" />
+                            <br />
+                            <button class="btn btn-primary">Güncelle</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

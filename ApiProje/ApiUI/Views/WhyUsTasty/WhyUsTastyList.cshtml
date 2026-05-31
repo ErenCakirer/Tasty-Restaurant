@@ -1,0 +1,50 @@
+﻿@model List<ResultTastyDto>
+@{
+    ViewData["Title"] = "WhyUsTastyList";
+    Layout = "~/Views/Admin/Index.cshtml";
+    int count = 0;
+}
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12 col-md-12 col-lg-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Neden Biz ?</h4>
+                    </div>
+                    <div class="card-body">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">Başlık</th>
+                                    <th scope="col">Açıklama</th>
+                                    <th scope="col">Sil</th>
+                                    <th scope="col">Güncelle</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    count++;
+                                    <tr>
+
+                                        <th scope="row">@item.@count</th>
+                                        <td>@item.Title</td>
+                                        <td>@item.Description</td>
+                                        <td><a href="/WhyUsTasty/DeleteWhyUsTasty/@item.ServiceID" class="btn btn-danger">Sil</a></td>
+                                        <td><a href="/WhyUsTasty/UpdateWhyUsTasty/@item.ServiceID" class="btn btn-success">Güncelle</a></td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+
+                        <div class="mt-3">
+                            <a href="/WhyUsTasty/CreateWhyUsTasty/" class="btn btn-primary">Yeni Alan Ekle</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
